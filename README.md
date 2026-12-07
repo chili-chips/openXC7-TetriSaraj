@@ -321,7 +321,7 @@ This work was sponsored by https://www.symbioticeda.com and showcased at https:/
 This is not the end of TetriSaraj. Rather, it's an opener of a whole new play life:
 - port to [TangNano9K/20K](https://github.com/chili-chips/openXC7-TetriSaraj/tree/main/99.more-boards/0.tang-nano-9k) and HDMI
 - port to CologneChip [GateMate](https://github.com/chili-chips/openCologne/tree/main/5.TetriSaraj)
-- port from PicoRV32 to our own <b>eduBOS5</b>
+- port from PicoRV32 to our own [<b>eduBOS5</b>](https://github.com/chili-chips/eduBOS5)
 - SOC cleanup and restructuring to our <b>eduSOC</b> built around our <b>eduBUS32</b>
 - migration from Verilog-1995 to SystemVerilog-2008
 - add support for Sprites
