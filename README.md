@@ -23,7 +23,7 @@ Even though most of us know what Tetris is and how to play it, we'll first brief
 Tetris is a combinatorial game where a player maneuvers differently-shaped pieces (aka <i>'tetrominoes'</i>) as they descend onto the playing field. The objective is to complete the lines by filling them with <i>tetrominoes</i>. When a line is fully filled, it gets automatically cleared, and the player earns points. The player can then utilize the cleared space to continue the game. It's <i>Game Over</i> when the lines with gaps (thus not cleared) reach the top of the playing field. The longer a player can delay this outcome, the higher his/her score. In the multiplayer games, the players compete to outlast their opponent(s). 
 
 <div align="center">
-<img src="0.doc/readme-images/bbd94950.png">
+<img width="600" alt="TetriSaraj on a monitor: pieces enter from both sides, score at the bottom" src="0.doc/readme-images/TetriSaraj.teaser-1.jpg">
 </div>
 
 ### TetriSaraj Intro
@@ -270,7 +270,7 @@ As previously mentioned in the _Development Methodology_ section, due to the lim
 
 For that, we have developed a Python script (_/openXC7-TetriSaraj-main/2.sw/**program.py**_) which facilitates communication between a host computer and our FPGA device, sending a specific data file (main.hex), and receiving a response from the FPGA. The transmitted data is organized in packets with a checksum for reliability.
 
-Switch 15 is used to free the _UART RX/TX_ lines from the microcontroller and transfer them to the new FPGA modules, _uart_rx_ and _uart_tx_. After turning off Switch 15, the microcontroller is reset, and the application starts with new C code.
+Switch 15 is used to free the _UART RX/TX_ lines from the microcontroller and transfer them to the firmware loader (_1.hw/ip.misc/uart_loader.v_, on PicoSoC's _simpleuart_). After turning off Switch 15, the microcontroller is reset, and the application starts with new C code.
 
 Here is the procedure to use for quick firmware reprograming:
 - After modifying the C program, generate a new _.hex_ file, per instructions in the _FPGA build process_ section.
@@ -314,6 +314,8 @@ Our expert assessment is that openXC7, while not in its early infancy stage, is 
 
 This work was sponsored by https://www.symbioticeda.com and showcased at https://sarajevo.makerfaire.com (June 2023).
 
+The game logic derives from javidx9's [Code-It-Yourself! Tetris](https://youtu.be/8OK8_tHeCIA) ([OneLoneCoder_Tetris.cpp](https://github.com/OneLoneCoder/Javidx9/blob/master/SimplyCode/OneLoneCoder_Tetris.cpp)). Thank you, [OneLoneCoder](https://github.com/OneLoneCoder)!
+
 - [MakerFaire 2023](https://www.linkedin.com/posts/nedim-osmic_fpga-education-riscv-activity-7076521872032432129-b1Y5?utm_source=share&utm_medium=member_desktop)
 
 ### Next Steps
@@ -329,5 +331,15 @@ This is not the end of TetriSaraj. Rather, it's an opener of a whole new play li
 - add digital sound through HDMI-A
 - integration of all project variants into Docker Containers for the CI system that SymbioticEDA team is working on
 - propagation to other interested parties (Faculties of Electrical Engineering in Tuzla, Banja Luka, Pakistan, Tunis, ...), whoever and wherever wishes to leverage from it for their educational or other programs
+
+### License
+
+- Our work: [BSD-3-Clause](LICENSE).
+- Game firmware (`main.c` of both boards, its builds, and as part of the bitstreams): [OLC-3](LICENSES/LicenseRef-OLC-3.txt), as it derives from javidx9's Code-It-Yourself! Tetris. Copyright 2018-2022 OneLoneCoder.com; its conditions and disclaimer are in that file.
+- [PicoRV32 and PicoSoC](https://github.com/YosysHQ/picorv32) and the [Project X-Ray](https://github.com/f4pga/prjxray) PicoSoC demo: ISC. Makefile after [openXC7 demo-projects](https://github.com/openXC7/demo-projects): BSD-3-Clause. VGA controller ([David J. Marion](https://github.com/FPGADude/Digital-Design)): GPL-3.0-only. Basys 3 constraints (Digilent): MIT.
+- Vendor documents and Gowin-generated files: their vendors' terms.
+- `3.build/top.bit` predates our own UART loader, debouncer and 7-segment driver, and still holds third-party blocks without a license (`LicenseRef-No-License` in [REUSE.toml](REUSE.toml)).
+
+Each file's license is in [REUSE.toml](REUSE.toml) or its SPDX header; the texts are in [LICENSES](LICENSES).
 
 #### End of Document

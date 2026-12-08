@@ -7,7 +7,7 @@
 
 -mod_name Gowin_rPLL
 -file_name gowin_rpll
--path C:/Users/Armin/Desktop/project_v1/src/gowin_rpll/
+-path src/gowin_rpll/
 -type PLL
 -rPll true
 -file_type vlg

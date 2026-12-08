@@ -1,0 +1,152 @@
+# SPDX-FileCopyrightText: 2026 Chili.CHIPS
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+version = 1
+
+# Our own work: everything not listed below. A file's own SPDX header wins.
+[[annotations]]
+path = ["**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2023-2026 Chili.CHIPS"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+# PicoRV32 and PicoSoC (github.com/YosysHQ/picorv32), ISC
+[[annotations]]
+path = ["1.hw/ip.cpu/picorv32.v", "1.hw/ip.cpu/picosoc.v", "1.hw/ip.misc/simpleuart.v", "99.more-boards/0.tang-nano-9k/1.hw/src/ip.cpu/picorv32.v", "99.more-boards/0.tang-nano-9k/1.hw/src/ip.cpu/picosoc.v"]
+precedence = "override"
+SPDX-FileCopyrightText = "2015-2017 Claire Xenia Wolf"
+SPDX-License-Identifier = "ISC"
+
+# PicoSoC without flash, from Project X-Ray (github.com/f4pga/prjxray,
+# minitests/timing), ISC; firmware write port added by us
+[[annotations]]
+path = ["1.hw/ip.cpu/picosoc_noflash.v", "99.more-boards/0.tang-nano-9k/1.hw/src/ip.cpu/picosoc_noflash.v"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2017 Claire Xenia Wolf", "2019 The Project X-Ray Authors", "2023 Chili.CHIPS"]
+SPDX-License-Identifier = "ISC"
+
+# Firmware start-up, linker script and UART print routines, from the PicoSoC
+# firmware (start.s, sections.lds, firmware.c), ISC
+[[annotations]]
+path = ["2.sw/start.s", "2.sw/sections.lds", "2.sw/main.lds", "2.sw/uart.c", "2.sw/uart.h", "99.more-boards/0.tang-nano-9k/2.sw/start.s", "99.more-boards/0.tang-nano-9k/2.sw/sections.lds", "99.more-boards/0.tang-nano-9k/2.sw/main.lds", "99.more-boards/0.tang-nano-9k/2.sw/uart.c", "99.more-boards/0.tang-nano-9k/2.sw/uart.h"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2017 Claire Xenia Wolf", "2023 Chili.CHIPS"]
+SPDX-License-Identifier = "ISC"
+
+# Program ROM generator: our script around the progmem module of Project X-Ray
+# (minitests/timing/progmem.v), ISC
+[[annotations]]
+path = ["progmem.py", "99.more-boards/0.tang-nano-9k/progmem.py"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2019 The Project X-Ray Authors", "2023 Chili.CHIPS"]
+SPDX-License-Identifier = "BSD-3-Clause AND ISC"
+
+# Built game firmware (from main.c, OLC-3, see its header)
+[[annotations]]
+path = ["2.sw/main.bin", "2.sw/main.elf", "2.sw/main.map", "99.more-boards/0.tang-nano-9k/2.sw/main.bin", "99.more-boards/0.tang-nano-9k/2.sw/main.elf", "99.more-boards/0.tang-nano-9k/2.sw/main.hex", "99.more-boards/0.tang-nano-9k/2.sw/main.map", "99.more-boards/0.tang-nano-9k/2.sw/disassembly.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2023 Chili.CHIPS", "2018-2022 OneLoneCoder.com", "2017 Claire Xenia Wolf"]
+SPDX-License-Identifier = "LicenseRef-OLC-3 AND ISC"
+
+# Program ROM with the built game firmware in it (made by progmem.py)
+[[annotations]]
+path = ["progmem.v", "99.more-boards/0.tang-nano-9k/progmem.v", "99.more-boards/0.tang-nano-9k/1.hw/src/progmem.v"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2023 Chili.CHIPS", "2018-2022 OneLoneCoder.com", "2017 Claire Xenia Wolf", "2019 The Project X-Ray Authors"]
+SPDX-License-Identifier = "LicenseRef-OLC-3 AND ISC AND BSD-3-Clause"
+
+# VGA timing, by David J. Marion after Pong P. Chu's book "FPGA Prototyping by
+# Verilog Examples" (Wiley, 2008); from github.com/FPGADude/Digital-Design, GPL-3.0
+[[annotations]]
+path = ["1.hw/ip.vga/vga_controller.v"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2021 David J. Marion", "2008 Pong P. Chu"]
+SPDX-License-Identifier = "GPL-3.0-only"
+
+# Basys 3 constraints, from Digilent's Basys-3-Master.xdc
+# (github.com/Digilent/digilent-xdc), MIT
+[[annotations]]
+path = ["1.hw/top.basys3.xdc"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2017 Digilent", "2023 Chili.CHIPS"]
+SPDX-License-Identifier = "MIT"
+
+# Build rules after openXC7 demo-projects (blinky-digilent-arty/Makefile),
+# BSD-3-Clause
+[[annotations]]
+path = ["Makefile", "99.more-boards/0.tang-nano-9k/Makefile"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2022 Hans Baier", "2023-2026 Chili.CHIPS"]
+SPDX-License-Identifier = "BSD-3-Clause"
+
+# Basys 3 top: Project X-Ray's Basys 3 PicoSoC demo top (minitests/timing,
+# ISC) with our SoC; the Tang Nano 9K top keeps its GPIO block
+[[annotations]]
+path = ["1.hw/top.basys3.v", "99.more-boards/0.tang-nano-9k/1.hw/src/top.v"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2017 Claire Xenia Wolf", "2019 The Project X-Ray Authors", "2023-2026 Chili.CHIPS"]
+SPDX-License-Identifier = "ISC AND BSD-3-Clause"
+
+# Basys 3 bitstream: 1.hw plus the game firmware, built in 2023. It still has
+# the UART by Shubhayu Das (UART-basys3) and the debouncer and 7-segment
+# driver from fpga4student.com, all without a license, which our own blocks
+# have since replaced. A rebuild drops them and LicenseRef-No-License.
+[[annotations]]
+path = ["3.build/top.bit"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2023 Chili.CHIPS", "2018-2022 OneLoneCoder.com", "2015-2017 Claire Xenia Wolf", "2019 The Project X-Ray Authors", "2021 David J. Marion", "2008 Pong P. Chu", "2021 Shubhayu Das", "2017 FPGA4student.com"]
+SPDX-License-Identifier = "LicenseRef-OLC-3 AND GPL-3.0-only AND ISC AND BSD-3-Clause AND LicenseRef-No-License"
+
+# Tang Nano 9K bitstream: our RTL, PicoRV32, the game firmware, Gowin rPLL
+[[annotations]]
+path = ["99.more-boards/0.tang-nano-9k/3.build/top.bit"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2023 Chili.CHIPS", "2018-2022 OneLoneCoder.com", "2015-2017 Claire Xenia Wolf", "2019 The Project X-Ray Authors", "Guangdong Gowin Semiconductor Corporation"]
+SPDX-License-Identifier = "LicenseRef-OLC-3 AND ISC AND BSD-3-Clause AND LicenseRef-Vendor-Proprietary"
+
+# Gowin EDA output: rPLL made by the IP core generator
+[[annotations]]
+path = ["99.more-boards/0.tang-nano-9k/1.hw/src/gowin_rpll/gowin_rpll.v", "99.more-boards/0.tang-nano-9k/1.hw/src/gowin_rpll/gowin_rpll_tmp.v", "99.more-boards/0.tang-nano-9k/1.hw/src/gowin_rpll/gowin_rpll.mod", "99.more-boards/0.tang-nano-9k/1.hw/src/gowin_rpll/gowin_rpll.ipc"]
+precedence = "override"
+SPDX-FileCopyrightText = "2014-2022 Guangdong Gowin Semiconductor Corporation"
+SPDX-License-Identifier = "LicenseRef-Vendor-Proprietary"
+
+# Vendor documentation, redistributed as published
+[[annotations]]
+path = ["0.doc/Basys3/basys3.ReferenceManual.pdf", "0.doc/Basys3/basys3.Schematic.pdf"]
+precedence = "override"
+SPDX-FileCopyrightText = "Digilent, Inc."
+SPDX-License-Identifier = "LicenseRef-Vendor-Proprietary"
+
+[[annotations]]
+path = ["0.doc/Basys3/ds180_7Series_Overview.pdf", "0.doc/Basys3/ds181_Artix_7_Data_Sheet.pdf"]
+precedence = "override"
+SPDX-FileCopyrightText = "2010-2022 Xilinx, Inc. (AMD)"
+SPDX-License-Identifier = "LicenseRef-Vendor-Proprietary"
+
+[[annotations]]
+path = ["99.more-boards/0.tang-nano-9k/0.doc/Gowin/**", "99.more-boards/0.tang-nano-9k/0.doc/TangNano9K/DS117-2.9.4E_GW1NR series of FPGA Products Data Sheet.pdf"]
+precedence = "override"
+SPDX-FileCopyrightText = "2022-2024 Guangdong Gowin Semiconductor Corporation"
+SPDX-License-Identifier = "LicenseRef-Vendor-Proprietary"
+
+[[annotations]]
+path = ["99.more-boards/0.tang-nano-9k/0.doc/TangNano9K/Sipeed_Tang_nano_9K_Datasheet_ENV1.0.pdf", "99.more-boards/0.tang-nano-9k/0.doc/TangNano9K/Tang_Nano_9K_3672_Schematic.pdf"]
+precedence = "override"
+SPDX-FileCopyrightText = "2021 Sipeed"
+SPDX-License-Identifier = "LicenseRef-Vendor-Proprietary"
+
+# Photos of TetriSaraj on a monitor (also in the eduBOS5 repo)
+[[annotations]]
+path = ["0.doc/readme-images/TetriSaraj.teaser-1.jpg"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Chili.CHIPS"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+# Team picture made by the student team
+[[annotations]]
+path = ["0.doc/readme-images/1eacb310.png"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2023 AE Studentski Tim ETF-a", "2023 Chili.CHIPS"]
+SPDX-License-Identifier = "BSD-3-Clause"

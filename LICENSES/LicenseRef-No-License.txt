@@ -1,0 +1,9 @@
+Third-party work published without a license
+
+This file is, or contains, work of a third party (named in its copyright
+notice and in REUSE.toml) that its author published without a license that
+grants copying, changing or redistribution.
+
+Its copyright stays with its author. This repository grants no license to
+that work. Our own code has replaced it in the sources; it remains only in a
+bitstream built before that, and a rebuild drops it.

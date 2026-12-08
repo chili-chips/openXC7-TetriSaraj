@@ -1,11 +1,57 @@
 /*
+ *  SPDX-FileCopyrightText: 2023 Chili.CHIPS
+ *  SPDX-FileCopyrightText: 2018-2022 OneLoneCoder.com
+ *  SPDX-FileCopyrightText: 2017 Claire Xenia Wolf
+ *
+ *  SPDX-License-Identifier: LicenseRef-OLC-3 AND ISC
+ *
+ *  TetriSaraj game. Its tetrominoes, Rotate(), DoesPieceFit() and game loop
+ *  derive from javidx9's Code-It-Yourself Tetris (OneLoneCoder_Tetris.cpp,
+ *  https://github.com/OneLoneCoder/Javidx9), under its License (OLC-3).
+ *  The original file still names GPLv3 and the "videos" repo; that repo is now
+ *  Javidx9, relicensed under OLC-3 by its author on 2022-09-12:
+ *
+ *  Copyright 2018-2022 OneLoneCoder.com
+ *
+ *  Redistribution and use in source and binary forms, with or without
+ *  modification, are permitted provided that the following conditions
+ *  are met:
+ *
+ *  1. Redistributions or derivations of source code must retain the above
+ *     copyright notice, this list of conditions and the following disclaimer.
+ *
+ *  2. Redistributions or derivative works in binary form must reproduce
+ *     the above copyright notice. This list of conditions and the following
+ *     disclaimer must be reproduced in the documentation and/or other
+ *     materials provided with the distribution.
+ *
+ *  3. Neither the name of the copyright holder nor the names of its
+ *     contributors may be used to endorse or promote products derived
+ *     from this software without specific prior written permission.
+ *
+ *  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ *  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ *  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ *  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ *  HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ *  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ *  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ *  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ *  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ *  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ *  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+ *  The PicoSoC notice below covers the parts taken from the PicoSoC firmware.
+ */
+
+/*
  *  PicoSoC - A simple example SoC using PicoRV32
  *
- *  Coyright (C) 2017  Clifford Wolf <clifford@clifford.at>
+ *  Copyright (C) 2017  Clifford Wolf <clifford@clifford.at>
  *
- *  Permission to use, coy, modify, and/or distribute this software for any
+ *  Permission to use, copy, modify, and/or distribute this software for any
  *  purpose with or without fee is hereby granted, provided that the above
- *  coyright notice and this permission notice appear in all copies.
+ *  copyright notice and this permission notice appear in all copies.
  *
  *  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
  *  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF

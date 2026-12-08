@@ -1,83 +1,103 @@
-// 7-segment display controller on Basys  3 FPGA
-module seven_segment_ctrl (
-	input clk, 				// 100 Mhz clock source on Basys 3 FPGA
-	input reset, 						// reset
-	input [15:0] number,
-	output reg [3:0] anodes, 			// anode signals of the 7-segment LED display
-	output reg [7:0] cathodes			// cathode patterns of the 7-segment LED display
+// SPDX-FileCopyrightText: 2026 Chili.CHIPS
+//
+// SPDX-License-Identifier: BSD-3-Clause
+//
+// 4-digit 7-segment display driver (Basys 3: common anode, all active low).
+// Shows number in decimal (its lowest four digits, leading zeros shown).
+// The digits are scanned left to right, 2^SCAN_BITS clocks each
+// (2.6 ms at 100 MHz). The decimal digits come from a serial binary-to-BCD
+// converter (shift and add 3), which runs again and again, 18 clocks a pass.
+// cathodes = {dp, a, b, c, d, e, f, g}, dp always off.
+
+module seven_segment_ctrl #(
+    parameter integer SCAN_BITS = 18
+) (
+    input             clk,
+    input             reset,     // sync, active high
+    input      [15:0] number,
+    output reg [ 3:0] anodes,
+    output reg [ 7:0] cathodes
 );
 
-    reg [3:0] bcd;
-    reg [19:0] counter; // 20-bit for creating 10.5ms refresh period or 380Hz refresh rate
-             // the first 2 MSB bits for creating 4 LED-activating signals with 2.6ms digit period
-    wire [1:0] led_counter; 
+  // binary to BCD, one bit per clock
+  reg  [15:0] bin;  // bits still to shift in
+  reg  [15:0] bcd;  // four BCD digits being built
+  reg  [15:0] digits;  // last finished result
+  reg  [ 4:0] step;
 
-    always @(posedge clk or posedge reset)
-    begin 
-        if(reset==1)
-            counter <= 0;
-        else
-            counter <= counter + 1;
-    end 
-	
-	
-    assign led_counter = counter[19:18];
-    // anode activating signals for 4 LEDs, digit period of 2.6ms
-    // decoder to generate anode signals 
-    always @(*)
-    begin
-        case(led_counter)
-        2'b00: begin
-			// activate LED1 and Deactivate LED2, LED3, LED4
-            anodes = 4'b0111;             
-			// the first digit of the 16-bit number
-            bcd = number/1000;            
-			end
-        2'b01: begin
-			// activate LED2 and Deactivate LED1, LED3, LED4
-            anodes = 4'b1011;             
-			// the second digit of the 16-bit number
-            bcd = (number % 1000)/100;            
-			end
-        2'b10: begin
-			// activate LED3 and Deactivate LED2, LED1, LED4
-            anodes = 4'b1101;
-			// the third digit of the 16-bit number
-            bcd = ((number % 1000)%100)/10;            
-			end
-        2'b11: begin
-			// activate LED4 and Deactivate LED2, LED3, LED1
-            anodes = 4'b1110;
-            // the fourth digit of the 16-bit number    
-			bcd = ((number % 1000)%100)%10;
-			end
-        endcase
+  // add 3 to each BCD digit above 4, before the shift
+  wire [ 3:0] d0 = (bcd[3:0] > 4'd4) ? bcd[3:0] + 4'd3 : bcd[3:0];
+  wire [ 3:0] d1 = (bcd[7:4] > 4'd4) ? bcd[7:4] + 4'd3 : bcd[7:4];
+  wire [ 3:0] d2 = (bcd[11:8] > 4'd4) ? bcd[11:8] + 4'd3 : bcd[11:8];
+  /* verilator lint_off UNUSEDSIGNAL */  // d3[3]: carry into a fifth digit, dropped
+  wire [ 3:0] d3 = (bcd[15:12] > 4'd4) ? bcd[15:12] + 4'd3 : bcd[15:12];
+  /* verilator lint_on UNUSEDSIGNAL */
+
+  always @(posedge clk) begin
+    if (reset) begin
+      step   <= 5'd0;
+      digits <= 16'd0;
+    end else if (step == 5'd17) begin
+      step   <= 5'd0;
+      digits <= bcd;
+    end else begin
+      step <= step + 5'd1;
     end
-	///////////
-	//   a   //
-	// f   b //
-	//   g   //
-	// e   c //
-	//   d	 //
-	///////////
-    // Cathode patterns of the 7-segment LED display 
-    always @(*)
-    begin
-		cathodes[7] = 1'b1;
-        case(bcd)                // abcdefg
-        4'b0000: cathodes[6:0] = 7'b0000001; // "0" 
-        4'b0001: cathodes[6:0] = 7'b1001111; // "1" 
-        4'b0010: cathodes[6:0] = 7'b0010010; // "2" 
-        4'b0011: cathodes[6:0] = 7'b0000110; // "3" 
-        4'b0100: cathodes[6:0] = 7'b1001100; // "4" 
-        4'b0101: cathodes[6:0] = 7'b0100100; // "5" 
-        4'b0110: cathodes[6:0] = 7'b0100000; // "6" 
-        4'b0111: cathodes[6:0] = 7'b0001111; // "7" 
-        4'b1000: cathodes[6:0] = 7'b0000000; // "8" 
-        4'b1001: cathodes[6:0] = 7'b0000100; // "9" 
-        default: cathodes[6:0] = 7'b0000001; // "0" 
-        endcase
-	end
+  end
 
- endmodule
+  // data path: loaded at step 0, shifted at steps 1-16, read at 17; no reset
+  always @(posedge clk) begin
+    if (step == 5'd0) begin
+      bin <= number;
+      bcd <= 16'd0;
+    end else if (step != 5'd17) begin
+      bin <= {bin[14:0], 1'b0};
+      bcd <= {d3[2:0], d2, d1, d0, bin[15]};
+    end
+  end
 
+  // digit scan
+  reg [SCAN_BITS+1:0] scan;
+  wire [1:0] sel = scan[SCAN_BITS+1:SCAN_BITS];  // 0 = leftmost digit
+
+  reg [3:0] digit;
+  always @(*) begin
+    case (sel)
+      2'd0:    digit = digits[15:12];
+      2'd1:    digit = digits[11:8];
+      2'd2:    digit = digits[7:4];
+      default: digit = digits[3:0];
+    endcase
+  end
+
+  // segments a..g (a = bit 6), active low
+  reg [6:0] seg_n;
+  always @(*) begin
+    case (digit)
+      4'd0:    seg_n = 7'b0000001;
+      4'd1:    seg_n = 7'b1001111;
+      4'd2:    seg_n = 7'b0010010;
+      4'd3:    seg_n = 7'b0000110;
+      4'd4:    seg_n = 7'b1001100;
+      4'd5:    seg_n = 7'b0100100;
+      4'd6:    seg_n = 7'b0100000;
+      4'd7:    seg_n = 7'b0001111;
+      4'd8:    seg_n = 7'b0000000;
+      4'd9:    seg_n = 7'b0000100;
+      default: seg_n = 7'b1111110;  // "-", never shown
+    endcase
+  end
+
+  always @(posedge clk) begin
+    if (reset) begin
+      scan     <= {(SCAN_BITS + 2) {1'b0}};
+      anodes   <= 4'b1111;
+      cathodes <= 8'hFF;
+    end else begin
+      scan     <= scan + 1'b1;
+      anodes   <= ~(4'b1000 >> sel);
+      cathodes <= {1'b1, seg_n};
+    end
+  end
+
+endmodule
