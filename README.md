@@ -324,7 +324,7 @@ The game logic derives from javidx9's [Code-It-Yourself! Tetris](https://youtu.b
 |---|---|---|
 | Digilent Basys 3 | Artix-7, openXC7 | 🟢 played on the board ([video](https://youtu.be/hwV8Yd4jkjU)) |
 | Olimex GateMate1-EVB | GateMate, Cologne Chip tools | 🟢 played on the board ([openCologne 5.TetriSaraj](https://github.com/chili-chips/openCologne/tree/main/5.TetriSaraj)) |
-| Sipeed Tang Nano 9K | GW1NR-9, Gowin EDA | 🔵 full game built, timing met; not on a board yet ([99.more-boards/0.tang-nano-9k](99.more-boards/0.tang-nano-9k)) |
+| Sipeed Tang Nano 9K | GW1NR-9, Gowin EDA | 🔵 full game with 2-button and UART controls built, timing met; benches for the controls; not on a board yet ([99.more-boards/0.tang-nano-9k](99.more-boards/0.tang-nano-9k)) |
 | Sipeed Tang Nano 20K | GW2AR-18, on eduBOS5 instead of PicoRV32 | 🔵 simulated, timing met ([eduBOS5 lab 8](https://github.com/chili-chips/eduBOS5/tree/main/1.labs/08.TetriSaraj-Bare)) |
 
 🟢 board-tested · 🔵 simulated or built, timing met · 🟡 work in progress · ⚪ planned
@@ -332,7 +332,7 @@ The game logic derives from javidx9's [Code-It-Yourself! Tetris](https://youtu.b
 ### Next Steps
 
 This is not the end of TetriSaraj. Rather, it's an opener of a whole new play life:
-- port to [TangNano9K/20K](https://github.com/chili-chips/openXC7-TetriSaraj/tree/main/99.more-boards/0.tang-nano-9k) and HDMI. The 9K port has the full game: 9.2 KB program (`-Os`), PicoRV32 at 32.4 MHz, 24 of 26 BSRAM. Its bitstream `3.build/top.fs` is built with Gowin EDA (`1.hw/build-gowin/run-gowin.tcl`) and meets timing; not yet tested on a board
+- port to [TangNano9K/20K](https://github.com/chili-chips/openXC7-TetriSaraj/tree/main/99.more-boards/0.tang-nano-9k) and HDMI. The 9K port has the full game: 9.4 KB program (`-Os`), PicoRV32 at 32.4 MHz, 24 of 26 BSRAM, controls on S1/S2 and the UART console. Its bitstream `3.build/top.fs` is built with Gowin EDA (`1.hw/build-gowin/run-gowin.tcl`) and meets timing; not yet tested on a board
 - port to CologneChip [GateMate](https://github.com/chili-chips/openCologne/tree/main/5.TetriSaraj)
 - port from PicoRV32 to our own [<b>eduBOS5</b>](https://github.com/chili-chips/eduBOS5)
 - SOC cleanup and restructuring to our <b>eduSOC</b> built around our <b>eduBUS32</b>

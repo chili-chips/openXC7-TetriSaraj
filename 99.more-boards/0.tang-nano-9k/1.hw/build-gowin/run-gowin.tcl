@@ -34,6 +34,8 @@ foreach f {
    ip.hdmi/hdmi_tdms_enc.sv
    ip.hdmi/hdmi_backend.sv
    ip.hdmi/hdmi_wrapper.sv
+   ip.misc/buttons9k.v
+   ip.misc/simpleuart.v
    ip.vga/vga_map_ram.v
    ip.vga/vga_ram.v
    progmem.v

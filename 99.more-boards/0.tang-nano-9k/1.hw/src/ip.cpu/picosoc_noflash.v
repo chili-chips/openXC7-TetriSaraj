@@ -99,17 +99,31 @@ module picosoc_noflash (
 	wire [31:0] simpleuart_reg_dat_do;
 	wire        simpleuart_reg_dat_wait;
 
-	assign mem_ready = 
-            (iomem_valid && iomem_ready) || progmem_ready || ram_ready || spimemio_cfgreg_sel ||
-			simpleuart_reg_div_sel || (simpleuart_reg_dat_sel && !simpleuart_reg_dat_wait);
+	// The UART and spimemio registers answer a clock later, from flip-flops,
+	// like the RAM: their 32-bit address compares in mem_ready missed
+	// 32.4 MHz on the GW1NR-9. spimemio_cfgreg_sel reads 0.
+	reg        reg_ready;
+	reg [31:0] reg_rdata;
 
-	assign mem_rdata = 
-            (iomem_valid && iomem_ready) ? iomem_rdata :
-            progmem_ready ? progmem_rdata :
-            ram_ready ? ram_rdata :
-            spimemio_cfgreg_sel ? 32'h0000_0000 : // Mockup, will always read 0
-			simpleuart_reg_div_sel ? simpleuart_reg_div_do :
-			simpleuart_reg_dat_sel ? simpleuart_reg_dat_do : 32'h 0000_0000;
+	always @(posedge clk) begin
+		reg_ready <= 1'b0;
+		if (resetn && (spimemio_cfgreg_sel || simpleuart_reg_div_sel ||
+		               (simpleuart_reg_dat_sel && !simpleuart_reg_dat_wait)) && !reg_ready) begin
+			reg_ready <= 1'b1;
+			reg_rdata <= simpleuart_reg_div_sel ? simpleuart_reg_div_do :
+			             simpleuart_reg_dat_sel ? simpleuart_reg_dat_do : 32'h 0000_0000;
+		end
+	end
+
+	assign mem_ready = 
+            (iomem_valid && iomem_ready) || progmem_ready || ram_ready || reg_ready;
+
+	// AND-OR, not a priority chain: one source answers at a time
+	assign mem_rdata =
+            ({32{iomem_valid && iomem_ready}} & iomem_rdata) |
+            ({32{progmem_ready}}              & progmem_rdata) |
+            ({32{ram_ready}}                  & ram_rdata) |
+            ({32{reg_ready}}                  & reg_rdata);
 
 `ifdef SIMULATION    
 	wire        trace_valid;
@@ -164,7 +178,8 @@ module picosoc_noflash (
 		.waddr	(progmem_waddr),
 		.wdata	(progmem_wdata)
     );
-/*
+
+	// UART console: 115200 baud on the BL702 USB-UART; game keys come in here
 	simpleuart simpleuart (
 		.clk         (clk         ),
 		.resetn      (resetn      ),
@@ -172,17 +187,17 @@ module picosoc_noflash (
 		.ser_tx      (ser_tx      ),
 		.ser_rx      (ser_rx      ),
 
-		.reg_div_we  (simpleuart_reg_div_sel ? mem_wstrb : 4'b 0000),
+		.reg_div_we  ((simpleuart_reg_div_sel && !reg_ready) ? mem_wstrb : 4'b 0000),
 		.reg_div_di  (mem_wdata),
 		.reg_div_do  (simpleuart_reg_div_do),
 
-		.reg_dat_we  (simpleuart_reg_dat_sel ? mem_wstrb[0] : 1'b 0),
-		.reg_dat_re  (simpleuart_reg_dat_sel && !mem_wstrb),
+		.reg_dat_we  (simpleuart_reg_dat_sel && !reg_ready && mem_wstrb[0]),
+		.reg_dat_re  (simpleuart_reg_dat_sel && !reg_ready && !mem_wstrb),
 		.reg_dat_di  (mem_wdata),
 		.reg_dat_do  (simpleuart_reg_dat_do),
 		.reg_dat_wait(simpleuart_reg_dat_wait)
 	);
-*/
+
 	always @(posedge clk)
 		ram_ready <= mem_valid && !mem_ready && mem_addr < 4*MEM_WORDS;
 

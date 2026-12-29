@@ -6,15 +6,20 @@
 IO_LOC  "clk_27" 52; // tangnano9k - 52; tangnano20k - 4
 IO_PORT "clk_27" PULL_MODE=UP  IO_TYPE=LVCMOS33 ;
 
-# S1
-IO_LOC  "btnL" 4; // tangnano9k - 4; tangnano20k - 87
-IO_PORT "btnL" PULL_MODE=UP;
+# S1, S2: low when pressed
+IO_LOC  "btn_s1_n" 4; // tangnano9k - 4; tangnano20k - 87
+IO_PORT "btn_s1_n" PULL_MODE=UP;
+IO_LOC  "btn_s2_n" 3; // tangnano9k - 3; tangnano20k - 88
+IO_PORT "btn_s2_n" PULL_MODE=UP;
 
-# S2
-IO_LOC  "btnR" 3; // tangnano9k - 3; tangnano20k - 88
-IO_PORT "btnR" PULL_MODE=UP;
+# BL702 USB-UART; schematic nets PIN18_IOB2B_FPGA_RX, PIN17_IOB2A_FPGA_TX
+IO_LOC  "uart_rx" 18;
+IO_PORT "uart_rx" PULL_MODE=UP IO_TYPE=LVCMOS33;
 
 #___Outputs
+IO_LOC  "uart_tx" 17;
+IO_PORT "uart_tx" PULL_MODE=UP IO_TYPE=LVCMOS33 DRIVE=8;
+
 IO_LOC  "led_n[0]" 10;
 IO_PORT "led_n[0]" PULL_MODE=UP DRIVE=8;
 IO_LOC  "led_n[1]" 11; // tangnano9k - 11; tangnano20k - 15

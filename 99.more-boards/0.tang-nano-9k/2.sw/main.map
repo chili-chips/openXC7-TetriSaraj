@@ -11,102 +11,113 @@ RAM              0x00000000         0x00008000         xrw
 Linker script and memory map
 
 
-.text           0x00100000     0x23ec
+.text           0x00100000     0x24b0
                 0x00100000                        . = ALIGN (0x4)
  *(.text)
- .text          0x00100000       0xd4 /tmp/ccwCpPuF.o
- .text          0x001000d4      0x904 /tmp/ccq17wQ8.o
-                0x001004e0                DrawDigit
-                0x0010070c                DisplayScore
-                0x001008f4                FieldInitialization
-                0x00100950                xorshift32
-                0x00100978                generateRandomBinary
-                0x00100998                generateRandomNumber
- .text          0x001009d8       0xa8 /tmp/ccAnT66e.o
-                0x001009d8                putchar
-                0x00100a10                print
-                0x00100a44                print_hex
+ .text          0x00100000       0xd4 /tmp/ccGdjd87.o
+ .text          0x001000d4      0x950 /tmp/cc3CT0Hr.o
+                0x0010052c                DrawDigit
+                0x00100758                DisplayScore
+                0x00100940                FieldInitialization
+                0x0010099c                xorshift32
+                0x001009c4                generateRandomBinary
+                0x001009e4                generateRandomNumber
+ .text          0x00100a24       0xa8 /tmp/cc0rKV8m.o
+                0x00100a24                putchar
+                0x00100a5c                print
+                0x00100a90                print_hex
+ .text          0x00100acc       0xec /tmp/ccRulKfp.o
+                0x00100acc                key_decode
  *(.text*)
- .text.startup  0x00100a80     0x17cc /tmp/ccq17wQ8.o
-                0x00100a80                main
+ .text.startup  0x00100bb8     0x1758 /tmp/cc3CT0Hr.o
+                0x00100bb8                main
  *(.rodata)
- .rodata        0x0010224c      0x120 /tmp/ccq17wQ8.o
+ .rodata        0x00102310      0x120 /tmp/cc3CT0Hr.o
  *(.rodata*)
  .rodata.str1.4
-                0x0010236c       0x7d /tmp/ccq17wQ8.o
-                                 0x6b (size before relaxing)
+                0x00102430       0x7d /tmp/cc3CT0Hr.o
+                                 0x69 (size before relaxing)
  .rodata.str1.4
-                0x001023e9        0x0 /tmp/ccAnT66e.o
+                0x001024ad        0x0 /tmp/cc0rKV8m.o
                                  0x11 (size before relaxing)
  *(.srodata)
  *(.srodata*)
-                0x001023ec                        . = ALIGN (0x4)
- *fill*         0x001023e9        0x3 
-                0x001023ec                        _etext = .
-                0x001023ec                        _sidata = _etext
+                0x001024b0                        . = ALIGN (0x4)
+ *fill*         0x001024ad        0x3 
+                0x001024b0                        _etext = .
+                0x001024b0                        _sidata = _etext
 
-.rela.dyn       0x001023ec        0x0
- .rela.text     0x001023ec        0x0 /tmp/ccwCpPuF.o
+.rela.dyn       0x001024b0        0x0
+ .rela.text     0x001024b0        0x0 /tmp/ccGdjd87.o
 
-.data           0x00000000        0xc load address 0x001023ec
+.data           0x00000000        0x8 load address 0x001024b0
                 0x00000000                        . = ALIGN (0x4)
                 0x00000000                        _sdata = .
                 0x00000000                        _ram_start = .
                 0x00000000                        . = ALIGN (0x4)
  *(.data)
- .data          0x00000000        0x0 /tmp/ccwCpPuF.o
- .data          0x00000000        0x0 /tmp/ccq17wQ8.o
- .data          0x00000000        0x0 /tmp/ccAnT66e.o
+ .data          0x00000000        0x0 /tmp/ccGdjd87.o
+ .data          0x00000000        0x0 /tmp/cc3CT0Hr.o
+ .data          0x00000000        0x0 /tmp/cc0rKV8m.o
+ .data          0x00000000        0x0 /tmp/ccRulKfp.o
  *(.data*)
  *(.sdata)
- .sdata         0x00000000        0xc /tmp/ccq17wQ8.o
+ .sdata         0x00000000        0x8 /tmp/cc3CT0Hr.o
  *(.sdata*)
-                0x0000000c                        . = ALIGN (0x4)
-                0x0000000c                        _edata = .
+                0x00000008                        . = ALIGN (0x4)
+                0x00000008                        _edata = .
 
-.bss            0x0000000c      0x4b4 load address 0x001023f8
-                0x0000000c                        . = ALIGN (0x4)
-                0x0000000c                        _sbss = .
+.bss            0x00000008      0x4b4 load address 0x001024b8
+                0x00000008                        . = ALIGN (0x4)
+                0x00000008                        _sbss = .
  *(.bss)
- .bss           0x0000000c        0x0 /tmp/ccwCpPuF.o
- .bss           0x0000000c      0x4b0 /tmp/ccq17wQ8.o
- .bss           0x000004bc        0x0 /tmp/ccAnT66e.o
+ .bss           0x00000008        0x0 /tmp/ccGdjd87.o
+ .bss           0x00000008      0x4b0 /tmp/cc3CT0Hr.o
+ .bss           0x000004b8        0x0 /tmp/cc0rKV8m.o
+ .bss           0x000004b8        0x0 /tmp/ccRulKfp.o
  *(.bss*)
  *(.sbss)
- .sbss          0x000004bc        0x1 /tmp/ccq17wQ8.o
-                0x000004bc                buttons
+ .sbss          0x000004b8        0x2 /tmp/cc3CT0Hr.o
+                0x000004b9                buttons
  *(.sbss*)
  *(COMMON)
-                0x000004c0                        . = ALIGN (0x4)
- *fill*         0x000004bd        0x3 
-                0x000004c0                        _ebss = .
+                0x000004bc                        . = ALIGN (0x4)
+ *fill*         0x000004ba        0x2 
+                0x000004bc                        _ebss = .
 
-.heap           0x000004c0        0x0
-                0x000004c0                        . = ALIGN (0x4)
-                0x000004c0                        _heap_start = .
-LOAD /tmp/ccwCpPuF.o
-LOAD /tmp/ccq17wQ8.o
-LOAD /tmp/ccAnT66e.o
+.heap           0x000004bc        0x0
+                0x000004bc                        . = ALIGN (0x4)
+                0x000004bc                        _heap_start = .
+LOAD /tmp/ccGdjd87.o
+LOAD /tmp/cc3CT0Hr.o
+LOAD /tmp/cc0rKV8m.o
+LOAD /tmp/ccRulKfp.o
 OUTPUT(/mnt/nfs/0.Git-Repo/openXC7-TetriSaraj/99.more-boards/0.tang-nano-9k/2.sw/main.elf elf32-littleriscv)
 
 .riscv.attributes
                 0x00000000       0x2a
  .riscv.attributes
-                0x00000000       0x28 /tmp/ccwCpPuF.o
+                0x00000000       0x28 /tmp/ccGdjd87.o
  .riscv.attributes
-                0x00000028       0x2a /tmp/ccq17wQ8.o
+                0x00000028       0x2a /tmp/cc3CT0Hr.o
  .riscv.attributes
-                0x00000052       0x2a /tmp/ccAnT66e.o
+                0x00000052       0x2a /tmp/cc0rKV8m.o
+ .riscv.attributes
+                0x0000007c       0x2a /tmp/ccRulKfp.o
 
 .comment        0x00000000       0x33
- .comment       0x00000000       0x33 /tmp/ccq17wQ8.o
+ .comment       0x00000000       0x33 /tmp/cc3CT0Hr.o
                                  0x34 (size before relaxing)
- .comment       0x00000033        0x0 /tmp/ccAnT66e.o
+ .comment       0x00000033        0x0 /tmp/cc0rKV8m.o
+                                 0x34 (size before relaxing)
+ .comment       0x00000033        0x0 /tmp/ccRulKfp.o
                                  0x34 (size before relaxing)
 
 .note.GNU-stack
                 0x00000000        0x0
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccq17wQ8.o
+                0x00000000        0x0 /tmp/cc3CT0Hr.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccAnT66e.o
+                0x00000000        0x0 /tmp/cc0rKV8m.o
+ .note.GNU-stack
+                0x00000000        0x0 /tmp/ccRulKfp.o

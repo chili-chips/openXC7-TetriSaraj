@@ -100,8 +100,28 @@ module hdmi_wrapper
 	assign write_address = (iomem_addr[15:0]/4);
     //assign read_address = {map_rdata, y[3:0], x[3:0]};          //for 640x480
 	//assign map_read_address = ( y >> 4 ) * 6'd40 + ( x >> 4 );  //for 640x480
-    assign read_address = map_rdata*10'd768 + (y % 5'd24)*6'd32 + x[4:0];   //for 1280x720
-	assign map_read_address = (y / 5'd24) * 6'd40 + ( x >> 5 );             //for 1280x720
+    // Character row (y / 24) and line in it (y % 24), registered: worked
+    // out from y_next, the y of the coming clock, so they change with y.
+    // This keeps the divide by 24 off the RAM address path, which missed
+    // the 64.8 MHz pixel clock.
+    bus12_t     y_next;
+    logic [4:0] char_row, char_line;
+
+    always_comb
+        if (x != 12'(HFRAME - 1))      y_next = y;
+        else if (y == 12'(VFRAME - 1)) y_next = '0;
+        else                           y_next = 12'(y + 12'd1);
+
+    always @(posedge clk_pix) begin
+        char_row  <= 5'(y_next / 12'd24);
+        char_line <= 5'(y_next % 12'd24);
+    end
+
+    // Char RAM address {line, char, column}, the order main.c writes it in:
+    // no adder from the map RAM output to the char RAM, which missed the
+    // 64.8 MHz pixel clock with char*768 + line*32 + column
+    assign read_address = {char_line, map_rdata, x[4:0]};                   //for 1280x720
+	assign map_read_address = char_row * 6'd40 + ( x >> 5 );                //for 1280x720
 
 	vga_map_ram map(
 		.clk(clk),

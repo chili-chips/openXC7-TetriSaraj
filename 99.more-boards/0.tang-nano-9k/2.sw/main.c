@@ -68,23 +68,22 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "uart.h"
+#include "keys.h"
 
 #define RAM_TOTAL 0x2000 // 8 KB
 
 #define reg_uart_clkdiv (*(volatile uint32_t*)0x02000004)
 #define reg_uart_data (*(volatile uint32_t*)0x02000008)
 
-#define reg_gpio (*(volatile uint32_t*) 0x03000000)
+#define reg_gpio (*(volatile uint32_t*) 0x03000000) // read clears button events
+#define reg_ms   (*(volatile uint32_t*) 0x03000004) // free-running ms counter
 #define reg_video_char	((volatile uint32_t*)0x05100000)
 #define reg_video_map	((volatile uint32_t*)0x05200000)
 
-#define BUTTON_UP 0x01
-#define BUTTON_RIGHT 0x02
-#define BUTTON_LEFT 0x04
-#define BUTTON_DOWN 0x08
-#define BUTTON_CENTER 0x10
+// simpleuart sends a bit in clkdiv + 2 clocks: 32.4 MHz / 281 = 115302 baud
+#define UART_CLKDIV 279
 
-#define DELAY   10000
+#define TICK_MS 25  // game tick; a piece falls one cell every `speed` ticks
 
 #define 	fieldWidth		40
 #define		fieldHeight	30
@@ -92,7 +91,7 @@
 // GLOBAL VARIABLES--------------------------------------------------------
 
 uint8_t buttons;
-static uint32_t delay = DELAY;
+static uint8_t key_esc;
 static uint8_t field[1200];
 
 static uint8_t tetrominoes[7][16]={{1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0},
@@ -122,11 +121,16 @@ static void WriteScore(int score);
 // PRIVATE FUNCTIONS IMPLEMENTATION-------------------------------------------
 
 /* 
- * brief   reads the gpio register and changes the state of buttons variable
+ * brief   reads the S1/S2 gestures and the UART console keys into buttons
  * return  void
  */
-void GetButtonStates() {  
-	buttons = (uint8_t)(reg_gpio >> 16)&0xFF;
+void GetButtonStates() {
+	buttons = (uint8_t)(reg_gpio >> 16)&0x1F;
+	for (;;) {
+		uint32_t c = reg_uart_data;
+		if (c == 0xFFFFFFFFu) break;    // no byte waiting
+		buttons |= key_decode(&key_esc, (uint8_t)c);
+	}
 }
 
 /* 
@@ -605,7 +609,9 @@ void CharactersInit() {
 				{
 					pixel = 0x00000000;
 				}
-				reg_video_char[z * 768 + y * 32 + x] = pixel;
+				// char RAM address {line, char, column}: the pixel clock reads it
+				// without an adder
+				reg_video_char[(y << 9) | (z << 5) | x] = pixel;
 			}
 		}	
 	}
@@ -850,17 +856,14 @@ void FieldInitialization(){
 }
 
 /* 
- * brief   delay function, u32_delay = 40000 -> approx. 5 seconds
+ * brief   waits u32_ms milliseconds on the hardware ms counter
  * return  void
  */
-static inline void _delay(uint32_t u32_delay)
-{ 
-	uint16_t local = 0;
-	for (uint32_t i = 0u; i<u32_delay; i++)
-	{
-		print("_delay called");
-		if (i % 2 == 0) local++;
-	}
+static void _delay(uint32_t u32_ms)
+{
+	uint32_t t0 = reg_ms;
+	while (reg_ms - t0 < u32_ms)
+		;
 }
 /* 
  * brief   generates a 32-bit random number using XORSHIFT algorithm
@@ -899,8 +902,9 @@ int generateRandomNumber(int min, int max) {
 
 void main()
 {
-    reg_uart_clkdiv = 217; // 100 MHz / 460800 baud
+    reg_uart_clkdiv = UART_CLKDIV;
     print("TetriSaraj!\n");
+    print(KEYS_HELP);
 
 	bool rightButton = false, downButton = false, centerButton = false, upButton = false, leftButton = false;	
 	
@@ -908,13 +912,13 @@ void main()
 	
 	CharactersInit();
 	DisplayProjectName();
-	_delay(15000);
+	_delay(2000);
 
 	DisplayCompanyName(); 
-	_delay(15000);
+	_delay(2000);
 	
 	DisplayGameName();
-	_delay(15000);
+	_delay(2000);
 	
 	FieldInitialization();
 	
@@ -923,7 +927,7 @@ void main()
 	DisplayHeart(5,9,3);
 	DisplayHeart(15,9,3);
 	DisplayHeart(25,9,3);
-	_delay(20000);
+	_delay(2500);
 	
     // Game Logic
     uint16_t pieceIndex = 0;
@@ -948,6 +952,7 @@ void main()
 	bool hasScoreChanged = false;
 	
     uint8_t randomSideGenerator = 0;  // left - 0, right - 1
+    uint32_t lastTick = reg_ms;
 	
 	WriteScore(score);
 
@@ -963,7 +968,7 @@ void main()
 			numLives=numLives-1;
 			DisplayGameOverScreen(numLives);
 			
-			_delay(18000);
+			_delay(2250);
 			
 			for (uint8_t y = 0; y < fieldHeight; y++) 
 			{
@@ -982,6 +987,7 @@ void main()
 		if (isTheEnd)
 		{
 					DisplayTheEndScreen();
+					buttons = 0;
 				
 					while (!(buttons & BUTTON_CENTER))
 					{
@@ -1006,42 +1012,37 @@ void main()
 					
 					WriteScore(score);
 		}
-		delay--;
+		uint32_t now = reg_ms;
 				
 		GetButtonStates();
 		
 		if (buttons & BUTTON_UP)
 		{
 			upButton = true;
-			print("BUTTON_UP\n");
 		}	
 		if (buttons & BUTTON_DOWN)
 		{
-			downButton = true;			
-			print("BUTTON_DOWN\n");
+			downButton = true;
 		}		
 		if (buttons & BUTTON_RIGHT)
 		{
-			rightButton = true;			
-			print("BUTTON_RIGHT\n");
+			rightButton = true;
 		}
 		if (buttons & BUTTON_LEFT) 
 		{
-			leftButton = true;			
-			print("BUTTON_LEFT\n");
+			leftButton = true;
 		}
 		if (buttons & BUTTON_CENTER)
 		{
-			centerButton = true;			
-			print("BUTTON_CENTER\n");
+			centerButton = true;
 		}
 		reg_gpio = 0x00000100 | buttons; // first 9 leds				
 			
 			
 		// Game Logic
-		if (delay == 0)
+		if (now - lastTick >= TICK_MS)
 		{	
-			delay = DELAY;			
+			lastTick = now;
 			gameTicksCount++;
 			movePiece = (gameTicksCount == speed);			
 

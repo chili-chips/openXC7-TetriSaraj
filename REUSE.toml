@@ -11,9 +11,9 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2023-2026 Chili.CHIPS"
 SPDX-License-Identifier = "BSD-3-Clause"
 
-# PicoRV32 and PicoSoC (github.com/YosysHQ/picorv32), ISC
+# PicoRV32 and PicoSoC (github.com/YosysHQ/picorv32), ISC; the 9K simpleuart has our RX FIFO
 [[annotations]]
-path = ["1.hw/ip.cpu/picorv32.v", "1.hw/ip.cpu/picosoc.v", "1.hw/ip.misc/simpleuart.v", "99.more-boards/0.tang-nano-9k/1.hw/src/ip.cpu/picorv32.v", "99.more-boards/0.tang-nano-9k/1.hw/src/ip.cpu/picosoc.v"]
+path = ["1.hw/ip.cpu/picorv32.v", "1.hw/ip.cpu/picosoc.v", "1.hw/ip.misc/simpleuart.v", "99.more-boards/0.tang-nano-9k/1.hw/src/ip.misc/simpleuart.v", "99.more-boards/0.tang-nano-9k/1.hw/src/ip.cpu/picorv32.v", "99.more-boards/0.tang-nano-9k/1.hw/src/ip.cpu/picosoc.v"]
 precedence = "override"
 SPDX-FileCopyrightText = "2015-2017 Claire Xenia Wolf"
 SPDX-License-Identifier = "ISC"
