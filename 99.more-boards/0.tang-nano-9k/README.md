@@ -39,7 +39,7 @@ Results (Gowin EDA 1.9.12.04):
 
 <table>
 <tr><th>LUT, ALU</th><th>Registers</th><th>BSRAM</th><th>CPU clock, Fmax</th><th>Pixel clock, Fmax</th><th>Program</th></tr>
-<tr><td>3458, 838 (50%)</td><td>1572 (24%)</td><td>24 of 26</td><td>32.4 MHz, 36.9 MHz</td><td>64.8 MHz, 65.8 MHz</td><td>9400 B of the 16 KB built ROM</td></tr>
+<tr><td>3458, 838 (50%)</td><td>1572 (24%)</td><td>24 of 26</td><td>32.4 MHz, 36.9 MHz</td><td>64.8 MHz, 65.8 MHz</td><td>9476 B of the 16 KB built ROM</td></tr>
 </table>
 
 The ROM window is 32 KB, but Gowin builds only the 8 BSRAM (16 KB) the program fills; a program past 16 KB needs 16, more than the chip has left.

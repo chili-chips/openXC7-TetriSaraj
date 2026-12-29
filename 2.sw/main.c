@@ -1007,6 +1007,12 @@ void main()
 						}
 					}
 					isTheEnd=false;
+					numLives=3;  // a new game starts with three lives
+					setScreenColor(9);
+					DisplayHeart(5,9,3);
+					DisplayHeart(15,9,3);
+					DisplayHeart(25,9,3);
+					_delay(2500);
 
 					score=0;
 					speed=15;
