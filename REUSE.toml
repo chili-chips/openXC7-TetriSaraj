@@ -100,9 +100,9 @@ SPDX-License-Identifier = "LicenseRef-OLC-3 AND GPL-3.0-only AND ISC AND BSD-3-C
 
 # Tang Nano 9K bitstream: our RTL, PicoRV32, the game firmware, Gowin rPLL
 [[annotations]]
-path = ["99.more-boards/0.tang-nano-9k/3.build/top.bit"]
+path = ["99.more-boards/0.tang-nano-9k/3.build/top.fs"]
 precedence = "override"
-SPDX-FileCopyrightText = ["2023 Chili.CHIPS", "2018-2022 OneLoneCoder.com", "2015-2017 Claire Xenia Wolf", "2019 The Project X-Ray Authors", "Guangdong Gowin Semiconductor Corporation"]
+SPDX-FileCopyrightText = ["2023-2026 Chili.CHIPS", "2018-2022 OneLoneCoder.com", "2015-2017 Claire Xenia Wolf", "2019 The Project X-Ray Authors", "Guangdong Gowin Semiconductor Corporation"]
 SPDX-License-Identifier = "LicenseRef-OLC-3 AND ISC AND BSD-3-Clause AND LicenseRef-Vendor-Proprietary"
 
 # Gowin EDA output: rPLL made by the IP core generator

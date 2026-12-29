@@ -60,7 +60,7 @@ module progmem (
 
   wire [MEM_SIZE_BITS-1:0] mem_addr;
   reg  [             31:0] mem_data;
-  reg  [             31:0] mem      [0:MEM_SIZE];
+  reg  [             31:0] mem      [0:MEM_SIZE-1];
 
   initial begin
 {progmem_text}

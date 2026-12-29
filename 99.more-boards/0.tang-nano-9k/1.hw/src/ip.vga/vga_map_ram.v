@@ -1,7 +1,8 @@
 
 module vga_map_ram (
-    input clk,	
-	input wen, 
+    input clk,	    // write clock: CPU
+    input rclk,	    // read clock: pixel
+	input wen,
 	input [11:0] waddr,
 	input [3:0] wdata,	
     input ren,	
@@ -15,7 +16,7 @@ module vga_map_ram (
 	//if (MEM_INIT_FILE != "")
 	//	$readmemh(MEM_INIT_FILE, map_ram);
 		
-    always @(posedge clk) 
+    always @(posedge rclk)
 	begin
 		if (ren)
 			rdata <= map_ram[raddr];

@@ -251,16 +251,19 @@ module picosoc_mem #(
 	input [3:0] wen,
 	input [21:0] addr,
 	input [31:0] wdata,
-	output reg [31:0] rdata
+	output [31:0] rdata
 );
-	(* ram_style = "block" *) reg [31:0] mem [0:WORDS-1];
+	// One RAM per byte lane: Gowin EDA 1.9.12 maps a 32-bit RAM with
+	// byte writes to flip-flops, but each 8-bit lane to block RAM.
+	genvar i;
+	generate for (i = 0; i < 4; i = i + 1) begin : lane
+		(* ram_style = "block" *) reg [7:0] mem [0:WORDS-1];
+		reg [7:0] q;
 
-	//initial $readmemh("firmware.hex", mem);
-	always @(posedge clk) begin
-		rdata <= mem[addr];
-		if (wen[0]) mem[addr][ 7: 0] <= wdata[ 7: 0];
-		if (wen[1]) mem[addr][15: 8] <= wdata[15: 8];
-		if (wen[2]) mem[addr][23:16] <= wdata[23:16];
-		if (wen[3]) mem[addr][31:24] <= wdata[31:24];
-	end
+		always @(posedge clk) begin
+			if (wen[i]) mem[addr] <= wdata[8*i +: 8];
+			q <= mem[addr];
+		end
+		assign rdata[8*i +: 8] = q;
+	end endgenerate
 endmodule

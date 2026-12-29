@@ -59,9 +59,10 @@ top.frames: top.fasm
 top.bit: top.frames
 	xc7frames2bit --part_file /opt/nextpnr-xilinx/xilinx/external/prjxray-db/artix7/${PART}/part.yaml --part_name ${PART} --frm_file $< --output_file $@
 	
-	#Install gcc package: apt install gcc-riscv64-unknown-elf
-CROSS=riscv64-unknown-elf-
-CFLAGS=
+	#xPack riscv-none-elf-gcc; or CROSS=riscv64-unknown-elf-
+CROSS ?= riscv-none-elf-
+# -Os: the full game must fit in the BSRAM left free on the GW1NR-9
+CFLAGS = -Os
 
 
 
@@ -70,7 +71,9 @@ hex: $(SW_DIR)/main.elf
 
 firmware: $(SW_DIR)/main.elf
 	$(CROSS)objcopy -O binary $< $(SW_DIR)/main.bin
-	python progmem.py
+	$(CROSS)objdump -d $< > $(SW_DIR)/disassembly.txt
+	python3 progmem.py
+	cp progmem.v 1.hw/src/progmem.v
 
 $(SW_DIR)/main.elf: $(SW_DIR)/main.lds $(SW_DIR)/start.s $(SW_DIR)/main.c $(SW_DIR)/uart.c $(SW_DIR)/uart.h
 	$(CROSS)gcc $(CFLAGS) -march=rv32im -mabi=ilp32 -Wl,--build-id=none,-Bstatic,-T,$(SW_DIR)/main.lds,-Map,$(SW_DIR)/main.map,--strip-debug -ffreestanding -nostdlib -o $@ $(SW_DIR)/start.s $(SW_DIR)/main.c $(SW_DIR)/uart.c

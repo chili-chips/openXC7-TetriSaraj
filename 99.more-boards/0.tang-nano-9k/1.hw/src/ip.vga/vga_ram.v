@@ -1,7 +1,8 @@
 
 module vga_ram (
-    input clk,	
-	input wen, 
+    input clk,	    // write clock: CPU
+    input rclk,	    // read clock: pixel
+	input wen,
 	input [13:0] waddr,
 	input [11:0] wdata,	
     input ren,	
@@ -17,7 +18,7 @@ module vga_ram (
 	reg [11:0] pipeline_reg; //Additional register for pipeline
 	
     //Without pipeline
-    always @(posedge clk) 
+    always @(posedge rclk)
 	begin
 		if (ren)
 			rdata <= ram[raddr];

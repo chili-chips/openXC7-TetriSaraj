@@ -41,7 +41,7 @@ module hdmi_wrapper
 
 );
 
-   //logic   clk_pix;
+   logic   clk_pix;
    logic   srst_n;
    logic   frame_done;
    logic   mfram_done;
@@ -105,6 +105,7 @@ module hdmi_wrapper
 
 	vga_map_ram map(
 		.clk(clk),
+		.rclk(clk_pix),
 		.wen(map_mem_write),			
 		.waddr(write_address),		
 		.wdata(iomem_wdata[3:0]),
@@ -115,6 +116,7 @@ module hdmi_wrapper
 	
 	vga_ram ram(
 		.clk(clk),
+		.rclk(clk_pix),
 		.wen(char_mem_write),			
 		.waddr(write_address),		
 		.wdata(iomem_wdata[11:0]),
@@ -124,19 +126,20 @@ module hdmi_wrapper
 	);
 	
 
-    // rgb multiplexing circuit
-    always @(*)
+    // rgb multiplexing circuit, registered: the video RAM output is too
+    // slow to reach the TMDS encoder in the same pixel clock
+    always @(posedge clk_pix)
 	begin
         if(~video_on)
-            pix = 24'h000000;      // blank
-        else	
-			//pix = rgb_rdata;
-            pix[23:20] = rgb_rdata[11:8];   // Kopira R[3:0] u pix[23:20]
-            pix[19:16] = 4'b0000;           // Postavlja 4 bita na 0
-            pix[15:12] = rgb_rdata[7:4];    // Kopira G[3:0] u pix[15:12]
-            pix[11:8]  = 4'b0000;           // Postavlja 4 bita na 0
-            pix[7:4]   = rgb_rdata[3:0];    // Kopira B[3:0] u pix[7:4]
-            pix[3:0]   = 4'b0000;           // Postavlja 4 bita na 0
+            pix <= 24'h000000;      // blank
+        else
+			//pix <= rgb_rdata;
+            pix[23:20] <= rgb_rdata[11:8];   // Kopira R[3:0] u pix[23:20]
+            pix[19:16] <= 4'b0000;           // Postavlja 4 bita na 0
+            pix[15:12] <= rgb_rdata[7:4];    // Kopira G[3:0] u pix[15:12]
+            pix[11:8]  <= 4'b0000;           // Postavlja 4 bita na 0
+            pix[7:4]   <= rgb_rdata[3:0];    // Kopira B[3:0] u pix[7:4]
+            pix[3:0]   <= 4'b0000;           // Postavlja 4 bita na 0
 	end
 
 //-----------------------------------------------------------

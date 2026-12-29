@@ -125,9 +125,9 @@ static void WriteScore(int score);
  * brief   reads the gpio register and changes the state of buttons variable
  * return  void
  */
-/*void GetButtonStates() {  
+void GetButtonStates() {  
 	buttons = (uint8_t)(reg_gpio >> 16)&0xFF;
-}*/
+}
 
 /* 
  * brief   displays openXC7 Demo on the screen
@@ -176,7 +176,7 @@ void DisplayProjectName()
  * brief   displays CHILI CHIPS on the screen
  * return  void
  */
-/*void DisplayCompanyName() 
+void DisplayCompanyName() 
 {	
 	uint8_t lineY = 11;
 	uint8_t lineXStart = 3, lineXEnd = 36;
@@ -255,13 +255,13 @@ void DisplayProjectName()
 			}
 		}
 	}
-}*/
+}
 
 /* 
  * brief   displays TETRISARAJ on the screen
  * return  void
  */
-/*void DisplayGameName() {
+void DisplayGameName() {
     uint8_t nameY = 22;
     for (uint8_t y = 0; y < 30; y++) { 
         for (uint8_t x = 0; x < 40; x++) {
@@ -333,12 +333,12 @@ void DisplayProjectName()
             }
         }
     }
-}*/
+}
 /* 
  * brief   displays heart on screen 
  * return  void
  */
-/*void DisplayHeart(int x_start, int y_start, int color){
+void DisplayHeart(int x_start, int y_start, int color){
 	for (int y = 0; y < 30; y++)
 	{ 
 		for (int x = 0; x < 40; x++) // Board Boundary
@@ -380,12 +380,12 @@ void DisplayProjectName()
 		}
 	}
 
-}*/
+}
 /* 
  * brief   set screen color
  * return  void
  */
- /*void setScreenColor(int color){
+ void setScreenColor(int color){
 	for (uint8_t y = 0; y < 30; y++)
 	{ 
 		for (uint8_t x = 0; x < 40; x++) // Board Boundary
@@ -393,12 +393,12 @@ void DisplayProjectName()
 			reg_video_map[y * 40 + x] = color;
 		}
 	}
- }*/
+ }
 /* 
  * brief   displays game over screen 
  * return  void
  */
-/*void DisplayGameOverScreen(int numLives )
+void DisplayGameOverScreen(int numLives )
 {
 	uint8_t nameY = 1;
 	for (uint8_t y = 0; y < 30; y++)
@@ -464,12 +464,12 @@ void DisplayProjectName()
 			}
 			
 	
-}*/
+}
 /* 
  * brief   displays THE END screen 
  * return  void
  */
-/*void DisplayTheEndScreen(void)
+void DisplayTheEndScreen(void)
 {
 	uint8_t nameY = 8;
 	for (uint8_t y = 0; y < 23; y++)
@@ -507,7 +507,7 @@ void DisplayProjectName()
 				reg_video_map[y * 40 + x] = 3;
 		}
 	}
-}*/
+}
 
 /* 
  * brief   defines all characters that can be used
@@ -615,7 +615,7 @@ void CharactersInit() {
  * brief   handles the rotation of the piece
  * return  index of the rotated piece
  */
-/*int Rotate(int x, int y, int r)
+int Rotate(int x, int y, int r)
 {
     int pi = 0;
     switch (r % 4)
@@ -641,13 +641,13 @@ void CharactersInit() {
     }									// 0  4  8 12
 
     return pi;
-}*/
+}
 
 /* 
  * brief   checks if the piece can be moved to a specified position
  * return  true if the piece can fit and false otherwise
  */
-/*bool DoesPieceFit(int tetrominosIndex, int nRotation, int nPosX, int nPosY)
+bool DoesPieceFit(int tetrominosIndex, int nRotation, int nPosX, int nPosY)
 {
     // All Field cells >0 are occupied
     for (int x = 0; x < 4; x++)
@@ -668,20 +668,20 @@ void CharactersInit() {
                 if (nPosY + y >= 0 && nPosY + y < fieldHeight)
                 {
                     // In Bounds so do collision check
-                    if ((tetrominoes[tetrominosIndex][pi] != 0 && field[fi] != 0) // || (tetrominoes[ntetrominoes][pi] != 0 && (nPosY+y)==0) ) // dodali smo || ....
+                    if ((tetrominoes[tetrominosIndex][pi] != 0 && field[fi] != 0) /* || (tetrominoes[ntetrominoes][pi] != 0 && (nPosY+y)==0) */) // dodali smo || ....
                         return false; // fail on first hit
                 }
             }
         }
 
     return true;
-}*/
+}
 
 /* 
  * brief   displays a digit on specified location
  * return  void
  */
-/*void DrawDigit(int number, int startX, int startY)
+void DrawDigit(int number, int startX, int startY)
 {
 	for (uint8_t y = startY; y < startY + 5; y++)
 	{ 
@@ -754,13 +754,13 @@ void CharactersInit() {
 			}
 		}
 	}
-}*/
+}
 
 /* 
  * brief   displays the current player score
  * return  void
  */
-/*void DisplayScore(int score, int startX, int startY)
+void DisplayScore(int score, int startX, int startY)
 {
 	int digits[4] = {0,0,0,0};
 	int i = 0;
@@ -774,13 +774,13 @@ void CharactersInit() {
 	{
 		DrawDigit(digits[i], startX + (3 - i)*4, startY);
 	}
-}*/
+}
 
 /* 
  * brief   displays the word score on the screen
  * return  void
  */
-/*void WriteScore(int score) 
+void WriteScore(int score) 
 {
 	for (uint8_t y = 24; y < 29; y++) {
 		for (uint8_t x = 3; x < 21; x++) {
@@ -830,12 +830,12 @@ void CharactersInit() {
 	}
 	
 	DisplayScore(score, 22, 24);
-}*/
+}
 /* 
  * brief   creating the initial field
  * return  void
  */
-/*void FieldInitialization(){
+void FieldInitialization(){
 		
 	for (uint8_t y = 0; y < fieldHeight; y++) 
 	{
@@ -847,13 +847,13 @@ void CharactersInit() {
                                            x == fieldWidth / 2 ) ? 9u : 0u;
 		}
 	}
-}*/
+}
 
 /* 
  * brief   delay function, u32_delay = 40000 -> approx. 5 seconds
  * return  void
  */
-/*static inline void _delay(uint32_t u32_delay)
+static inline void _delay(uint32_t u32_delay)
 { 
 	uint16_t local = 0;
 	for (uint32_t i = 0u; i<u32_delay; i++)
@@ -861,40 +861,40 @@ void CharactersInit() {
 		print("_delay called");
 		if (i % 2 == 0) local++;
 	}
-}*/
+}
 /* 
  * brief   generates a 32-bit random number using XORSHIFT algorithm
  * param   state: Pointer to the state variable for the random number generator
  * return  unsigned int: The generated random number.
  */
-/*unsigned int xorshift32(unsigned int *state) {
+unsigned int xorshift32(unsigned int *state) {
     unsigned int x = *state;
     x ^= x << 13;
     x ^= x >> 17;
     x ^= x << 5;
     *state = x;
     return x;
-}*/
+}
 /* 
  * brief   generates a random binary number (0 or 1)
  * return  int: The generated random binary number (0 or 1)
  */
-/*int generateRandomBinary() {
+int generateRandomBinary() {
     static unsigned int state = 123456789;  
     return xorshift32(&state) % 2;
-}*/
+}
 /* 
  * brief   generates a random number within the specified range [min, max]
  * param   min: The minimum value of the range
  * param   max: The maximum value of the range
  * return  int: The generated random number within the range [min, max]
  */
-/*int generateRandomNumber(int min, int max) {
+int generateRandomNumber(int min, int max) {
     static unsigned int state = 123456789; 
     unsigned int range = max - min + 1;
     unsigned int randomValue = xorshift32(&state) % range + min;
     return randomValue;
-}*/
+}
 
 
 void main()
@@ -908,10 +908,8 @@ void main()
 	
 	CharactersInit();
 	DisplayProjectName();
-	//DisplayGameName();
-	//DisplayCompanyName(); 
-	//_delay(15000);
-/*
+	_delay(15000);
+
 	DisplayCompanyName(); 
 	_delay(15000);
 	
@@ -1231,5 +1229,5 @@ void main()
 			upButton = false;
 			leftButton = false;		
 		}
-	}*/
+	}
 }

@@ -17,8 +17,8 @@ module top (
 
 );
 
-    //clk_27 to clk_75
-    Gowin_rPLL clk27_to_clk64_8(
+    //clk_27 to 32.4 MHz: PicoRV32 does not meet 64.8 MHz on the GW1NR-9
+    Gowin_rPLL clk27_to_clk32_4(
         .clkout(clk), //output clkout
         .clkin(clk_27) //input clkin
     );
